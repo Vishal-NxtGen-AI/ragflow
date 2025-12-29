@@ -141,11 +141,11 @@ class NvidiaRerank(Base):
         if not base_url:
             base_url = "https://ai.api.nvidia.com/v1/retrieval/nvidia/"
         self.model_name = model_name
+        self.base_url = base_url  # Default for custom NIM endpoints
 
         if self.model_name == "nvidia/nv-rerankqa-mistral-4b-v3":
             self.base_url = urljoin(base_url, "nv-rerankqa-mistral-4b-v3/reranking")
-
-        if self.model_name == "nvidia/rerank-qa-mistral-4b":
+        elif self.model_name == "nvidia/rerank-qa-mistral-4b":
             self.base_url = urljoin(base_url, "reranking")
             self.model_name = "nv-rerank-qa-mistral-4b:1"
 
